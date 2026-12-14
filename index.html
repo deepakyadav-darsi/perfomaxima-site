@@ -1,176 +1,263 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Perfomaxima — Minimalist Digital Marketing</title>
-  <meta name="description" content="Perfomaxima — Precision performance, scalable systems, and measurable growth. Minimalist digital marketing for discerning brands." />
+  <title>Home &bull; Perfomaxima</title>
+  <meta name="description" content="Perfomaxima — Precision performance, scalable systems, and measurable growth. Digital marketing for discerning brands." />
   <link rel="icon" type="image/png" href="maximalogo.PNG" />
   <link rel="apple-touch-icon" href="maximalogo.PNG" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+      function getUserPref() {
+        const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+        return storedTheme || (lightModePref.matches ? "light" : "dark");
+      }
+      function setTheme(newTheme) {
+        if (newTheme !== "light" && newTheme !== "dark") return;
+        const root = document.documentElement;
+        if (newTheme === root.getAttribute("data-theme")) return;
+        root.setAttribute("data-theme", newTheme);
+        if (typeof localStorage !== "undefined") {
+          localStorage.setItem("theme", newTheme);
+        }
+      }
+      setTheme(getUserPref());
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) setTheme(getUserPref());
+      });
+      document.addEventListener("theme-change", function (e) {
+        setTheme(e.detail.theme);
+      });
+      lightModePref.addEventListener("change", function (e) {
+        setTheme(e.matches ? "light" : "dark");
+      });
+    })();
+  </script>
 </head>
 <body>
-  <div class="page-bg" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="header">
-    <div class="container nav">
-      <a href="#home" class="logo">
-        <span class="logo-badge">
-          <img src="maximalogo.PNG" alt="Perfomaxima logo" class="logo-img" />
+  <header class="header" id="main-header">
+    <div class="header-brand-group">
+      <a href="#home" class="brand-link" aria-current="page">
+        <span class="brand-logo-wrap">
+          <img src="maximalogo.PNG" alt="Perfomaxima logo" class="brand-logo" />
         </span>
-        <span>PERFOMAXIMA</span>
+        <span class="brand-title">Perfomaxima</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-menu" id="navigation-menu" aria-label="Main">
+        <a href="#home" class="nav-link" aria-current="page">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
-      <a href="mailto:hello@perfomaxima.in" class="nav-cta">Get in Touch</a>
+    </div>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle Dark Theme">
+        <svg class="theme-icon icon-sun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M22 12L23 12M12 2V1M12 23V22M20 20L19 19M20 4L19 5M4 20L5 19M4 4L5 5M1 12L2 12" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <svg class="theme-icon icon-moon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M19 11h2m-1 -1v2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+
+      <button class="mobile-menu-btn" id="toggle-navigation-menu" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="navigation-menu">
+        <span class="sr-only">Open main menu</span>
+        <svg class="menu-icon icon-bars" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M3.75 9h16.5m-16.5 6.75h16.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <svg class="menu-icon icon-close" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <span class="hero-kicker">Digital Marketing Agency</span>
-          <h1 class="hero-title">Quiet Precision.<br />Measurable Growth.</h1>
-          <p class="hero-subtitle">
-            Bespoke digital strategies for brands that value clarity and craft. From performance marketing to brand positioning, every detail is engineered for lasting impact.
-          </p>
-          <div class="hero-actions">
-            <a href="#services" class="btn-primary">Explore Services</a>
-            <a href="mailto:hello@perfomaxima.in" class="btn-outline">Get in Touch</a>
-          </div>
-        </div>
-
-        <aside class="hero-visual" aria-label="Agency highlights">
-          <div class="editorial-frame">
-            <div class="frame-header">
-              <span class="frame-tag">Practice</span>
-              <span class="frame-year">Est. 2016</span>
-            </div>
-            <div class="frame-brand">
-              <img src="maximalogo.PNG" alt="Perfomaxima brand logo" class="frame-logo" />
-            </div>
-            <p class="frame-quote">
-              &ldquo;Minimal by design, maximal by impact.&rdquo;
-            </p>
-            <div class="frame-metrics">
-              <div class="frame-metric">
-                <span class="metric-value">50+</span>
-                <span class="metric-label">Brands</span>
-              </div>
-              <div class="frame-metric">
-                <span class="metric-value">98%</span>
-                <span class="metric-label">Retention</span>
-              </div>
-            </div>
-          </div>
-        </aside>
+  <main id="main">
+    <section id="home" class="intro-section">
+      <h1 class="title intro-title">Precision Performance. Measurable Growth.</h1>
+      <p class="intro-copy">
+        We&rsquo;re <strong>Perfomaxima</strong>, a digital marketing agency engineered for precision performance and measurable growth. Minimal by design, maximal by impact &mdash; no noise, no shortcuts, only results that matter.
+      </p>
+      <div class="social-row">
+        <span class="social-label">Find us on</span>
+        <ul class="social-list" role="list">
+          <li>
+            <a class="cactus-link" href="mailto:hello@perfomaxima.in" aria-label="Email hello@perfomaxima.in">hello@perfomaxima.in</a>
+          </li>
+          <li>
+            <a class="cactus-link" href="#services">Services</a>
+          </li>
+          <li>
+            <a class="cactus-link" href="#about">About</a>
+          </li>
+          <li>
+            <a class="cactus-link" href="#contact">Contact</a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Capabilities</span>
-          <h2 class="section-title">Our Services</h2>
-          <p class="section-subtitle">Tailored strategies for discerning brands.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-index">01</span>
-            <h3 class="service-title">Performance Marketing</h3>
-            <p class="service-text">
-              Data-driven paid media campaigns that deliver measurable ROI across search and social platforms.
-            </p>
-          </article>
-          <article class="service-card">
-            <span class="service-index">02</span>
-            <h3 class="service-title">SEO &amp; Search Strategy</h3>
-            <p class="service-text">
-              Elevate your visibility with technical excellence and content authority built for long-term dominance.
-            </p>
-          </article>
-          <article class="service-card">
-            <span class="service-index">03</span>
-            <h3 class="service-title">Social Media</h3>
-            <p class="service-text">
-              Curated social presence that reflects your brand's poise and engages your ideal audience.
-            </p>
-          </article>
-          <article class="service-card">
-            <span class="service-index">04</span>
-            <h3 class="service-title">Brand Strategy</h3>
-            <p class="service-text">
-              Positioning, messaging, and visual identity systems crafted for modern market leadership.
-            </p>
-          </article>
-        </div>
-      </div>
+    <section id="highlights" class="section-block">
+      <h2 class="title section-heading-plain">Key Metrics</h2>
+      <ul class="post-list" role="list">
+        <li class="post-row">
+          <span class="post-meta">10+ Years</span>
+          <div>
+            <a class="cactus-link" href="#about">Decade of performance &amp; brand strategy experience</a>
+          </div>
+        </li>
+        <li class="post-row">
+          <span class="post-meta">50+ Brands</span>
+          <div>
+            <a class="cactus-link" href="#services">Discerning brands scaled across search &amp; social</a>
+          </div>
+        </li>
+        <li class="post-row">
+          <span class="post-meta">98% Rate</span>
+          <div>
+            <a class="cactus-link" href="#contact">Long-term client retention built on measurable ROI</a>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <section class="about" id="about">
-      <div class="container about-inner">
-        <div class="about-content">
-          <span class="section-kicker">Philosophy</span>
-          <h2 class="section-title">Precision in Every Detail</h2>
-          <p class="about-text">
-            Perfomaxima is a boutique digital marketing agency built for brands that refuse to compromise. We combine strategic rigor with creative restraint to deliver campaigns that perform and resonate.
-          </p>
-          <p class="about-text">
-            Our approach is minimal by design, maximal by impact. No noise. No shortcuts. Only results that matter.
-          </p>
-          <a href="#contact" class="btn-primary">Start a Conversation</a>
-        </div>
-        <div class="about-stats">
-          <div class="stat">
-            <span class="stat-number">10+</span>
-            <span class="stat-label">Years Experience</span>
+    <section id="services" class="section-block">
+      <h2 class="title section-heading-accent">
+        <a href="#services">Services</a>
+      </h2>
+      <ul class="post-list" role="list">
+        <li class="post-row">
+          <span class="post-meta">01 &middot; Paid</span>
+          <div class="service-item">
+            <a class="cactus-link service-name" href="#contact">Performance Marketing</a>
+            <q class="service-desc">Data-driven paid media campaigns that deliver measurable ROI across search and social platforms.</q>
           </div>
-          <div class="stat">
-            <span class="stat-number">50+</span>
-            <span class="stat-label">Brands Served</span>
+        </li>
+        <li class="post-row">
+          <span class="post-meta">02 &middot; Search</span>
+          <div class="service-item">
+            <a class="cactus-link service-name" href="#contact">SEO &amp; Search Strategy</a>
+            <q class="service-desc">Elevate your visibility with technical excellence and content authority built for long-term dominance.</q>
           </div>
-          <div class="stat">
-            <span class="stat-number">98%</span>
-            <span class="stat-label">Client Retention</span>
+        </li>
+        <li class="post-row">
+          <span class="post-meta">03 &middot; Social</span>
+          <div class="service-item">
+            <a class="cactus-link service-name" href="#contact">Social Media</a>
+            <q class="service-desc">Curated social presence that reflects your brand&rsquo;s prestige and engages your ideal audience.</q>
           </div>
-        </div>
-      </div>
+        </li>
+        <li class="post-row">
+          <span class="post-meta">04 &middot; Brand</span>
+          <div class="service-item">
+            <a class="cactus-link service-name" href="#contact">Brand Strategy</a>
+            <q class="service-desc">Positioning, messaging, and visual identity systems crafted for luxury market positioning.</q>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="container contact-inner">
-        <div class="contact-content">
-          <span class="section-kicker">Inquiries</span>
-          <h2 class="section-title">Let's Create Something Exceptional</h2>
-          <p class="contact-subtitle">Reach out to discuss your brand's digital evolution.</p>
-          <a href="mailto:hello@perfomaxima.in" class="btn-primary">hello@perfomaxima.in</a>
-        </div>
-        <div class="contact-info">
-          <div class="info-item">
-            <span class="info-label">Email</span>
-            <a href="mailto:hello@perfomaxima.in" class="info-value">hello@perfomaxima.in</a>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Website</span>
-            <span class="info-value">perfomaxima.in</span>
-          </div>
-        </div>
-      </div>
+    <section id="about" class="section-block">
+      <h2 class="title section-heading-accent">
+        <a href="#about">Notes</a>
+      </h2>
+      <ul class="notes-list" role="list">
+        <li>
+          <article class="note-card">
+            <h3 class="title note-title">
+              <a class="cactus-link" href="#about">Precision in Every Detail</a>
+            </h3>
+            <time class="note-date" datetime="2026">Practice &middot; Perfomaxima</time>
+            <div class="note-body">
+              <p>
+                Perfomaxima is a boutique digital marketing agency built for brands that refuse to compromise. We combine strategic rigor with creative restraint to deliver campaigns that perform and resonate.
+              </p>
+              <p>
+                Our approach is minimal by design, maximal by impact. No noise. No shortcuts. Only results that matter.
+              </p>
+            </div>
+          </article>
+        </li>
+        <li id="contact">
+          <article class="note-card">
+            <h3 class="title note-title">
+              <a class="cactus-link" href="mailto:hello@perfomaxima.in">Let&rsquo;s Create Something Exceptional</a>
+            </h3>
+            <time class="note-date" datetime="2026">Inquiries &middot; perfomaxima.in</time>
+            <div class="note-body">
+              <p>
+                Reach out to discuss your brand&rsquo;s digital evolution &mdash;
+                <a class="cactus-link" href="mailto:hello@perfomaxima.in">hello@perfomaxima.in</a>
+              </p>
+            </div>
+          </article>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">PERFOMAXIMA</div>
-      <div class="footer-copy">&copy; 2026 Perfomaxima &middot; All rights reserved.</div>
+    <div class="footer-copy">
+      &copy; Perfomaxima 2026.<span class="footer-tag">&nbsp;&middot;&nbsp;perfomaxima.in&nbsp;</span>
     </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </footer>
+
+  <script>
+    (function () {
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      function isDark() {
+        return document.documentElement.getAttribute("data-theme") === "dark";
+      }
+      if (themeBtn) {
+        themeBtn.setAttribute("aria-checked", String(isDark()));
+        themeBtn.addEventListener("click", function () {
+          document.dispatchEvent(
+            new CustomEvent("theme-change", {
+              detail: { theme: isDark() ? "light" : "dark" },
+            })
+          );
+          themeBtn.setAttribute("aria-checked", String(isDark()));
+        });
+      }
+
+      const headerEl = document.getElementById("main-header");
+      const menuBtn = document.getElementById("toggle-navigation-menu");
+      let menuOpen = false;
+      if (headerEl && menuBtn) {
+        menuBtn.addEventListener("click", function () {
+          menuOpen = !menuOpen;
+          headerEl.classList.toggle("menu-open", menuOpen);
+          menuBtn.setAttribute("aria-expanded", String(menuOpen));
+        });
+        headerEl.querySelectorAll(".nav-link").forEach(function (link) {
+          link.addEventListener("click", function () {
+            if (menuOpen) {
+              menuOpen = false;
+              headerEl.classList.remove("menu-open");
+              menuBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
